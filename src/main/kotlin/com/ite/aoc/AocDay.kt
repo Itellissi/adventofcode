@@ -46,8 +46,8 @@ abstract class AocDay<T>(
                 clip.setContents(StringSelection(result1.value.toString()), null)
             }
         }
-        println("Part ☝️: '${result1.value}' with duration $duration1")
-        println("Part ✌️️: '${result2.value}' with duration $duration2")
+        println("Part 1: '${result1.value}' with duration $duration1")
+        println("Part 2: '${result2.value}' with duration $duration2")
     }
 
     data class Result(var value: Any?)
