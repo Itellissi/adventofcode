@@ -14,6 +14,21 @@ fun <T> String.mapLines(mapper: (Int, String) -> T): List<T> = readFile()
     .lines()
     .mapIndexed(mapper)
 
+fun <T> Position.createGrid(initializer: (Position) -> T): MutableList<MutableList<T>> {
+    val mutableList = mutableListOf<MutableList<T>>()
+    for (i in 0 until this.first) {
+        val row = mutableListOf<T>()
+        for (j in 0 until this.second) {
+            row += initializer(i to j)
+        }
+        mutableList += row
+    }
+    return mutableList
+}
+
+fun <T> Int.createGrid(initializer: (Position) -> T): MutableList<MutableList<T>> =
+    Position(this, this).createGrid(initializer)
+
 fun <T, R> List<List<T>>.traverse(initial: R, accumulator: (Int, Int, T, R) -> R): R {
     var result = initial
     this.forEachIndexed { i, r ->
@@ -47,6 +62,14 @@ fun <T> List<List<T>>.printGrid(marker: (Int, Int, T) -> String = { _, _, c -> c
             println()
         }
     }
+
+fun <T> List<List<T>>.printGrid(separator: String) = printGrid { _, _, c -> "$c$separator" }
+
+fun <T> List<List<T>>.rotateGridClockwise(): List<List<T>> =
+    Position(this[0].size, this.size).createGrid { p ->
+        this[this.size - 1 - p.second][p.first]
+    }
+
 
 fun Position.distance(other: Position) = (this - other).let { abs(it.first) + abs(it.second) }
 
