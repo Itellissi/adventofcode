@@ -20,6 +20,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jgrapht:jgrapht-core:1.5.2")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.2")
+    implementation("org.apache.commons:commons-math3:3.6.1")
 
 
     compileOnly("org.projectlombok:lombok:1.18.30")
